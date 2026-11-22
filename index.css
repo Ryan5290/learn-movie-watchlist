@@ -1,0 +1,30 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    line-height: 1.5;
+    font-family: "Roboto", system-ui, sans-serif;
+    background-color: orange;
+}
+
+img, picture, video, svg {
+    display: block;
+    max-width: 100%;
+}
+
+input, button, textarea, select {
+    font: inherit;
+}
+
+
+
+
+
+
+
+/* keep at bottom */
+.hide {
+    display: none;
+}
