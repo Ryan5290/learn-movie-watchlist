@@ -3,19 +3,27 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Project Title</title>
+        <title>Movie Watchlist</title>
         <link rel="icon" href="data:,">
 
         <!-- Fonts (trim to the weights you use) -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 
         <link rel="stylesheet" href="index.css">
     </head>
     <body>
         <header>
-            <h1>Project Title</h1>
+            <div class="header-title">
+                <h1>Find your film</h1>
+                <a href="#">My Watchlist</a>
+            </div>
+            <form class="header-search" role="search">
+                <label for="movie-search" class="sr-only">Search for a movie</label>
+                <input name="movie-search" type="text" id="movie-search" placeholder="Search for a movie">
+                <button type="submit">Search</button>
+            </form>
         </header>
 
         <main>
