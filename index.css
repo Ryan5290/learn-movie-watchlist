@@ -55,6 +55,7 @@ header {
     that mid point
     the 50% pushes it down half it height, at 0 bottom it now hangs half out 
     of the parent */
+    display: flex;
     position: absolute;
     left: 50%;
     bottom: 0;
@@ -63,6 +64,21 @@ header {
     max-width: 75rem;
     padding-inline: 1rem;
     z-index: 1; /* makes sure the stuff below the header wont cover the overhang bit */
+}
+
+.header-search input {
+    flex: 1;
+    min-width: 0;   /* lets it shrink on small screens */
+    border: 1px solid #D1D5DB;
+    border-radius: 6px 0 0 6px;
+}
+
+.header-search button {
+    border: 1px solid #D1D5DB;
+    border-radius: 0 6px 6px 0;
+    background-color: #F9FAFB;
+    border-left: 0;
+    padding: 0.5625em 2.1875em;
 }
 
 .header-title h1 {
