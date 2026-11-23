@@ -73,12 +73,44 @@ async function getMovieInfo(movieId) {
 async function renderMovies(movieArray) {
     console.log(movieArray)
 
+    // add in a function that hides 2 when 1 is unhidden
+    // make these globals
     const moviesWrapper = document.getElementById('movies-wrapper')
     const moviesDefault = document.getElementById('movies-default')
     const moviesNone = document.getElementById('movies-none')
 
     moviesDefault.classList.toggle('hide')
     moviesWrapper.classList.toggle('hide')
+
+    let htmlString = ""
+
+    for (let movie of movieArray) {
+        htmlString += `
+            <div class="movie-card">
+                <img 
+                    src="${movie.Poster}" 
+                    alt="Poster for the movie ${movie.Title}">
+                <div class="text-wrapper">
+                    <div class="title-wrapper">
+                        <h2>${movie.Title}</h2>
+                        <p>⭐ ${movie.imdbRating}</p>
+                    </div>
+                    <div class="info-wrapper">
+                        <p>${movie.Runtime}</p>
+                        <p>${movie.Genre}</p>
+                        <button>
+                            <img src="./images/plus-icon.svg" alt="">
+                            Watchlist
+                        </button>
+                    </div>
+                    <p>${movie.Plot}</p>
+                </div>
+            </div>
+            <hr class="movie-end-hr">
+        `
+    }
+
+    moviesWrapper.innerHTML = htmlString
 
     
 
