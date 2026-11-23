@@ -58,22 +58,24 @@ async function main() {
 
     // console.log(movieList)
 
-    console.log("Title: ", hardCodeData[0].Title)
-    console.log("Rating: ", hardCodeData[0].imdbRating)
-    console.log("Runtime: ", hardCodeData[0].Runtime)
-    console.log("Genres: ", hardCodeData[0].Genre)
-    console.log("Plot: ", hardCodeData[0].Plot)
-    console.log("Poster: ", hardCodeData[0].Poster)
+
+    // hardcode tests
+    // console.log("Title: ", hardCodeData[0].Title)
+    // console.log("Rating: ", hardCodeData[0].imdbRating)
+    // console.log("Runtime: ", hardCodeData[0].Runtime)
+    // console.log("Genres: ", hardCodeData[0].Genre)
+    // console.log("Plot: ", hardCodeData[0].Plot)
+    // console.log("Poster: ", hardCodeData[0].Poster)
     
 }
 
 async function getMovies(searchTerm) {
     try {
         const getMoviesRes = await fetch(`${baseUrl}s=${searchTerm}`)
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)   
+        if (!getMoviesRes.ok) throw new Error(`HTTP ${res.status}`)   
 
         const moviesId = (await getMoviesRes.json()).Search
-        if (data.Response === "False") {                      
+        if (moviesId.Response === "False") {                      
             // showEmptyState()
             return
         }
@@ -103,11 +105,11 @@ async function getMovieInfo(movieId) {
             // success returns obj so return a "false" obj here?
             return
         }
+        return data
     } catch (err) {
         console.error(err)
         showErrorMessage() 
     }
-    return data
 }
 
 // next is catching errors, remember the initial fetch has a response (or something)
