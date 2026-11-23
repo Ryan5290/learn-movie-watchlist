@@ -20,6 +20,8 @@ input, button, textarea, select {
 
 header {
     display: flex;
+    position: relative;
+    justify-content: center;
     flex-direction: column;
     background-image: 
         linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
@@ -38,6 +40,48 @@ header {
     max-width: 75rem;     /* pick from the content width in Figma */
     margin: 0 auto;
     padding-inline: 1rem; /* keeps content off the screen edge on small screens */
+}
+
+.header-title {
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header-search {
+    /* botton 0 puts it on the container bottom edge then transform 
+    left 50% starts in the middle the parent horazontally
+    transform -50% moves in left half its width so its now centered at
+    that mid point
+    the 50% pushes it down half it height, at 0 bottom it now hangs half out 
+    of the parent */
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    width: 100%;
+    max-width: 75rem;
+    padding-inline: 1rem;
+    z-index: 1; /* makes sure the stuff below the header wont cover the overhang bit */
+}
+
+.header-title h1 {
+    font-size: 2.625rem;
+    font-weight: 800;
+    color: white;
+}
+
+.header-title a {
+    font-size: 1em;
+    font-weight: 700;
+    color: white;
+    font-family: inherit;
+    text-decoration: none;
+}
+
+.header-title a:hover,
+.header-title a:focus-visible {
+    text-decoration: underline;
 }
 
 
