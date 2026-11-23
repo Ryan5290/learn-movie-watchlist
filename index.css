@@ -140,7 +140,13 @@ header {
 }
 
 /* Header stuff ends */
-
+.movies-wrapper {
+    width: 100%;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding-inline: 3rem;
+    padding-top: 3rem;
+}
 
 
 /* keep at bottom */
