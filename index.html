@@ -19,28 +19,32 @@
                 <h1>Find your film</h1>
                 <a href="./watchlist.html">My Watchlist</a>
             </div>
-            <form class="header-search" role="search">
+            <form class="header-search" id="header-search" role="search">
                 <label for="movie-search" class="sr-only">Search for a movie</label>
                 <div class="search-wrapper">
                     <img class="search-icon" src="./images/search-Icon.svg" alt="">
-                    <input name="movie-search" type="text" id="movie-search" placeholder="Search for a movie">
+                    <input 
+                        name="movie-search" 
+                        type="text" id="movie-search" 
+                        placeholder="Search for a movie"
+                        required>
                 </div>
                 <button type="submit">Search</button>
             </form>
         </header>
 
-        <section class="empty-list hide">
+        <section id="movies-default" class="empty-list">
             <img src="./images/movie-icon.svg" alt="An icon of a old movie reel">
             <h2>Start exploring</h2>
         </section>
 
-        <section class="empty-list hide">
+        <section id="movies-none" class="empty-list hide">
             <h2>Unable to find what you’re looking for. Please try another search.</h2>
         </section>
 
-        <section class="movies-wrapper hide">
+        <section id="movies-wrapper" class="movies-wrapper hide">
             <!-- Harcode data -->
-             <div class="movie-card">
+             <!-- <div class="movie-card">
                 <img 
                     src="https://m.media-amazon.com/images/M/MV5BOTE3YTExYTEtOTUxZC00OTM0LWJmYmItMDk5YjczNmIwNzA2XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg" 
                     alt="">
@@ -93,7 +97,7 @@
                     </p>
                 </div>
              </div>
-             <hr class="movie-end-hr">
+             <hr class="movie-end-hr"> -->
 
             <!-- Hardcode data -->
 
