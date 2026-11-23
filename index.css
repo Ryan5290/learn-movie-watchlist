@@ -18,6 +18,25 @@ input, button, textarea, select {
     font: inherit;
 }
 
+/* Empty list stuff */
+
+.empty-list {
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60dvh;
+}
+
+.empty-list h2 {
+    color: #DFDDDD;
+    font-size: 1.125em;
+    font-weight: 700;
+}
+
 
 /* All header stuff  */
 header {
