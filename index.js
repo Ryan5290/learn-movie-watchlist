@@ -68,21 +68,45 @@ async function main() {
 }
 
 async function getMovies(searchTerm) {
-    const getMoviesRes = await fetch(`${baseUrl}s=${searchTerm}`)
-    const moviesId = (await getMoviesRes.json()).Search
+    try {
+        const getMoviesRes = await fetch(`${baseUrl}s=${searchTerm}`)
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)   
 
-    let movieInfoArray = []
+        const moviesId = (await getMoviesRes.json()).Search
+        if (data.Response === "False") {                      
+            // showEmptyState()
+            return
+        }
 
-    for (let movie of moviesId) {
-        movieInfoArray.push(await getMovieInfo(movie.imdbID))
+        let movieInfoArray = []
+    
+        for (let movie of moviesId) {
+            movieInfoArray.push(await getMovieInfo(movie.imdbID))
+        } 
+    
+        return movieInfoArray
+    } catch(err) {
+        console.error(err)
+        showErrorMessage() 
     }
 
-    return movieInfoArray
 }
 
 async function getMovieInfo(movieId) {
-    const res = await fetch(baseUrl+`i=${movieId}&plot=full`)
-    const data = await res.json()
+    try {
+        const res = await fetch(baseUrl+`i=${movieId}&plot=full`)
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)   
+
+        const data = await res.json()
+        if (data.Response === "False") {                      
+            // showEmptyState() for just this movie (?)
+            // success returns obj so return a "false" obj here?
+            return
+        }
+    } catch (err) {
+        console.error(err)
+        showErrorMessage() 
+    }
     return data
 }
 
