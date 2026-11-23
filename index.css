@@ -215,6 +215,14 @@ header {
     border: none;
     background: none;
     padding: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.info-wrapper button img {
+    width: 1rem;
+    height: 1rem;
 }
 
 .info-wrapper {
