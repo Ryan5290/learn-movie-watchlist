@@ -2,8 +2,11 @@ const apiKey = "e78a363e"
 const baseUrl = `http://www.omdbapi.com/?apikey=${apiKey}&`
 
 const formEl = document.getElementById('header-search')
+const moviesWrapper = document.getElementById('movies-wrapper')
+const moviesDefault = document.getElementById('movies-default')
+const moviesNone = document.getElementById('movies-none')
 
-import { hardCodeData } from "./testData.js"
+import { hardCodeData as testData} from "./testData.js"
 
     // need:
     // Title: .Title
@@ -13,6 +16,7 @@ import { hardCodeData } from "./testData.js"
     // Description: .Plot // Readmore in the figma??
 
 formEl.addEventListener('submit', handleSearch)
+moviesWrapper.addEventListener('click', handleAddToWatchlist)
 
 async function handleSearch(e) {
     e.preventDefault()   // stop the page reloading
@@ -21,10 +25,24 @@ async function handleSearch(e) {
 
     const movieArray = term ? await getMovies(term) : []
 
-    if (movieArray.length) renderMovies(movieArray)
+    renderMovies(testData)
+    if (movieArray.length) {
+        renderMovies(movieArray)
+    } else { // the fetch worked but there were no results
+        moviesDefault.classList.toggle("hide")
+        moviesNone.classList.toggle("hide")
+    }
 }
 
-    
+function handleAddToWatchlist(e) {
+    const btn = e.target.closest('[data-add]')
+    if (!btn) return
+    addToWatchlist(btn.dataset.add)
+}
+
+function addToWatchlist(movieId) {
+    console.log("Id of movie to add to watchlist: " + movieId)
+}
 
 
 async function getMovies(searchTerm) {
@@ -71,13 +89,7 @@ async function getMovieInfo(movieId) {
 }
 
 async function renderMovies(movieArray) {
-    console.log(movieArray)
-
-    // add in a function that hides 2 when 1 is unhidden
-    // make these globals
-    const moviesWrapper = document.getElementById('movies-wrapper')
-    const moviesDefault = document.getElementById('movies-default')
-    const moviesNone = document.getElementById('movies-none')
+    console.log(movieArray)  
 
     moviesDefault.classList.toggle('hide')
     moviesWrapper.classList.toggle('hide')
@@ -98,7 +110,7 @@ async function renderMovies(movieArray) {
                     <div class="info-wrapper">
                         <p>${movie.Runtime}</p>
                         <p>${movie.Genre}</p>
-                        <button>
+                        <button data-add="${movie.imdbID}>
                             <img src="./images/plus-icon.svg" alt="">
                             Watchlist
                         </button>
@@ -111,20 +123,9 @@ async function renderMovies(movieArray) {
     }
 
     moviesWrapper.innerHTML = htmlString
-
-    
-
-    // hardcode tests
-    // console.log("Title: ", hardCodeData[0].Title)
-    // console.log("Rating: ", hardCodeData[0].imdbRating)
-    // console.log("Runtime: ", hardCodeData[0].Runtime)
-    // console.log("Genres: ", hardCodeData[0].Genre)
-    // console.log("Plot: ", hardCodeData[0].Plot)
-    // console.log("Poster: ", hardCodeData[0].Poster)
-
-
-    
 }
+
+
 
 
 
