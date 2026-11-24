@@ -25,7 +25,7 @@ async function handleSearch(e) {
 
     const movieArray = term ? await getMovies(term) : []
 
-    renderMovies(testData)
+    //renderMovies(testData)
     if (movieArray.length) {
         renderMovies(movieArray)
     } else { // the fetch worked but there were no results
@@ -36,6 +36,7 @@ async function handleSearch(e) {
 
 function handleAddToWatchlist(e) {
     const btn = e.target.closest('[data-add]')
+    console.log(btn)
     if (!btn) return
     addToWatchlist(btn.dataset.add)
 }
@@ -50,11 +51,13 @@ async function getMovies(searchTerm) {
         const getMoviesRes = await fetch(`${baseUrl}s=${searchTerm}`)
         if (!getMoviesRes.ok) throw new Error(`HTTP ${res.status}`)   
 
-        const moviesId = (await getMoviesRes.json()).Search
+        let moviesId = await getMoviesRes.json()
         if (moviesId.Response === "False") {                      
             // showEmptyState()
-            return
+            return []
         }
+
+        moviesId = moviesId.Search
 
         let movieInfoArray = []
     
@@ -66,6 +69,7 @@ async function getMovies(searchTerm) {
     } catch(err) {
         console.error(err)
         showErrorMessage() 
+        return []
     }
 
 }
@@ -89,8 +93,6 @@ async function getMovieInfo(movieId) {
 }
 
 async function renderMovies(movieArray) {
-    console.log(movieArray)  
-
     moviesDefault.classList.toggle('hide')
     moviesWrapper.classList.toggle('hide')
 
