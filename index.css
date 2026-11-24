@@ -157,7 +157,8 @@ header {
     border: 0;
 }
 
-/* Header stuff ends */
+/* Main sections stuff */
+
 .movies-wrapper {
     width: 100%;
     max-width: 75rem;
@@ -173,7 +174,6 @@ header {
 }
 
 .movie-card {
-    border: 1px solid green;
     margin-bottom: 1.5em;
     margin-top: 1.5em;
     display: flex;
@@ -199,8 +199,6 @@ header {
     margin: 0;
     padding: 0;
 }
-
-
 
 .title-wrapper {
     display: flex;
@@ -237,6 +235,12 @@ header {
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
+    cursor: pointer;
+}
+
+.info-wrapper button:hover,
+.info-wrapper button:focus-visible {
+    text-decoration: underline;
 }
 
 .info-wrapper button img {

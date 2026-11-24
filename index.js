@@ -6,6 +6,8 @@ const moviesWrapper = document.getElementById('movies-wrapper')
 const moviesDefault = document.getElementById('movies-default')
 const moviesNone = document.getElementById('movies-none')
 
+let watchlist = []
+
 import { hardCodeData as testData} from "./testData.js"
 
     // need:
@@ -27,29 +29,49 @@ async function handleSearch(e) {
 
     //renderMovies(testData)
     if (movieArray.length) {
+        showSection("moviesWrapper")
         renderMovies(movieArray)
     } else { // the fetch worked but there were no results
-        moviesDefault.classList.toggle("hide")
-        moviesNone.classList.toggle("hide")
+        showSection('moviesNone')
     }
+}
+
+function showSection(name) {
+    if (name === 'moviesWrapper') {
+        moviesWrapper.classList.remove('hide')
+        moviesDefault.classList.add('hide')
+        moviesNone.classList.add('hide')
+    } else if (name === 'moviesDefault') {
+        moviesWrapper.classList.add('hide')
+        moviesDefault.classList.remove('hide')
+        moviesNone.classList.add('hide')
+    } else if (name === 'moviesNone') {
+        moviesWrapper.classList.add('hide')
+        moviesDefault.classList.add('hide')
+        moviesNone.classList.remove('hide')
+    }
+
 }
 
 function handleAddToWatchlist(e) {
     const btn = e.target.closest('[data-add]')
-    console.log(btn)
     if (!btn) return
     addToWatchlist(btn.dataset.add)
 }
 
 function addToWatchlist(movieId) {
     console.log("Id of movie to add to watchlist: " + movieId)
+    if (!watchlist.includes(movieId)) {
+        watchlist.push(movieId)
+    }
+    console.log("watchlist: ", watchlist)
 }
 
 
 async function getMovies(searchTerm) {
     try {
         const getMoviesRes = await fetch(`${baseUrl}s=${searchTerm}`)
-        if (!getMoviesRes.ok) throw new Error(`HTTP ${res.status}`)   
+        if (!getMoviesRes.ok) throw new Error(`HTTP ${getMoviesRes.status}`)   
 
         let moviesId = await getMoviesRes.json()
         if (moviesId.Response === "False") {                      
@@ -65,7 +87,7 @@ async function getMovies(searchTerm) {
             movieInfoArray.push(await getMovieInfo(movie.imdbID))
         } 
     
-        return movieInfoArray
+        return movieInfoArray.filter(Boolean)
     } catch(err) {
         console.error(err)
         showErrorMessage() 
@@ -93,9 +115,6 @@ async function getMovieInfo(movieId) {
 }
 
 async function renderMovies(movieArray) {
-    moviesDefault.classList.toggle('hide')
-    moviesWrapper.classList.toggle('hide')
-
     let htmlString = ""
 
     for (let movie of movieArray) {
@@ -112,7 +131,7 @@ async function renderMovies(movieArray) {
                     <div class="info-wrapper">
                         <p>${movie.Runtime}</p>
                         <p>${movie.Genre}</p>
-                        <button data-add="${movie.imdbID}>
+                        <button data-add="${movie.imdbID}">
                             <img src="./images/plus-icon.svg" alt="">
                             Watchlist
                         </button>
